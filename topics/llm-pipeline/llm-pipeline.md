@@ -1,7 +1,7 @@
 ---
 title: "LLM Pipeline (전처리·후처리)"
 topic: llm-pipeline
-last_reviewed: 2026-10-11
+last_reviewed: 2026-11-29
 ---
 
 # LLM Pipeline — 전처리와 후처리
@@ -65,6 +65,7 @@ LLM 호출 하나를 실제로 성립시키는 입력·출력 처리 파이프�
 ## Notable Integrations
 
 - (2026-10-11 추가) LangChain이 `langchain-openai`에 OpenAI Decisions API 베타 래퍼를 추가했습니다(2026-10-08 PR 병합, 원문 확인, confidence: medium — Decisions API 자체의 1차 발표는 검증하지 않음). `OpenAIAutoModeMiddleware`(도구 호출이 위험한지 판단해 거부 시 차단)와 `OpenAIModelRouterMiddleware`(선택지별로 다른 모델에 라우팅)를 프레임워크 미들웨어로 표준화한 사례로, "도구 호출 위험 판단"과 "출력 가드레일"([후처리](postprocessing.md) 참고)이 벤더(OpenAI) API에서 프레임워크(LangChain) 미들웨어로 내려오는 흐름을 보여줍니다. 베타 단계라 실제 안정성·오탐율은 다음 로그에서 더 볼 필요가 있습니다. (sources/2026-10/2026-10-09.md)
+- (2026-11-29 추가) LangChain이 코어가 아닌 파트너/통합 패키지 10종(langchain-text-splitters, langchain-huggingface, langchain-qdrant 등)을 한꺼번에 릴리스하며(2026-11-23, 원문 확인) Core에 `reasoning_effort`를 표준 chat model 파라미터로 추가했습니다. 추론 강도 조절이 벤더별 개별 옵션이 아니라 프레임워크 공통 파라미터로 표준화되는 사례로, [후처리](postprocessing.md)가 다루는 "모델 내부 레벨" 설정이 애플리케이션 레벨 API로 한 단계 더 끌어올려지는 흐름입니다. 같은 릴리스에서 EOL된 Python 3.10 지원 제거와 `pygments>=2.20.0`(CVE-2026-4539) 보안 패치도 함께 적용됐습니다. (sources/2026-11/2026-11-24.md)
 
 ## Open Questions
 

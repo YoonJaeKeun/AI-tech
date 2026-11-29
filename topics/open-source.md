@@ -1,7 +1,7 @@
 ---
 title: "Open Source Ecosystem"
 topic: open-source
-last_reviewed: 2026-11-22
+last_reviewed: 2026-11-29
 ---
 
 # Open Source Ecosystem
@@ -22,6 +22,8 @@ open-weight 모델, 주요 프레임워크, 도구 생태계와 관련된 누적
 - (2026-11-01 갱신) llama.cpp v0.8.0(2026-10-28, 원문 확인)이 build 번호(bXXXXX) 체계와 semantic versioning 태그 병행이라는 기존 관찰(v0.7.0, 10-16 기록)을 이어가며, LiquidAI LFM3 계열 6종(LFM3-1.7B, LFM3-VL-2B, LFM3-Audio-2B 등 멀티모달·omni 포함)을 한 릴리스에서 동시 지원해 "신모델 당일/직후 지원" 패턴이 멀티모달로 확장되는 사례를 더했습니다. `/v1/realtime`·`/tts` 엔드포인트가 새로 추가되며 로컬 추론 엔진이 텍스트 생성을 넘어 실시간 음성 대화·TTS까지 서버 기능으로 흡수하고 있습니다. DeepSeek V4.1 Flash 지원도 이번에 원문으로 공식 확인됐습니다(10-26 로그에서 단일 애그리게이터 출처라 제외했던 교차 확인 공백이 메워짐). CLI에서 `--model`/`-hf` 지정이 필수화된 점은 기존 스크립트 운영에 주의가 필요한 호환성 변화입니다. (sources/2026-10/2026-10-29.md)
 - (2026-11-22 갱신) Hugging Face Transformers v5.23.0(2026-11-13, 원문 확인)이 신규 모델 7종(Inkling2, JEV, LFM3·LFM3-VL, Dots 3 Note Preview, IQuestCoder, InternLM3)을 추가하고, `export()`가 재사용·공유 가능한 `ExportedModel` 객체를 반환하도록 개편됐습니다. 프레임워크가 거의 매주 신규 모델을 흡수한다는 기존 관찰의 연속입니다. (sources/2026-11/2026-11-16.md)
 - (2026-11-22 갱신) LangChain 1.5.0(2026-11-11, 원문 확인)이 Python 3.10 지원을 종료하고(최소 요구 버전 Python 3.11, 3.10 사용자는 1.4.x 라인에 고정) 모델 라우팅/"auto mode"용 `ModelRouterMiddleware`(beta)를 추가했습니다. 모델 선택·라우팅을 프레임워크가 기본 미들웨어 기능으로 흡수하는 사례로, Adopt의 "LLM 전처리·후처리 경계를 명시적으로 설계하기" 판단과 연결됩니다. (sources/2026-11/2026-11-17.md)
+- (2026-11-29 갱신) Hugging Face Transformers v5.24.0(2026-11-21, 원문 확인)이 캐시 네이밍을 `cache`로 통일(하위호환 유지)하고 신규 모델 7종(Meta의 Omnilingual ASR, LG AI연구원 EXAONE 3.0/3.5/Deep의 공식 지원 등)을 추가했는데, 하루도 안 돼 vLLM 호환성 회귀가 발견돼 v5.24.1(11-24, 원문 확인)로 바로 패치됐습니다. "프레임워크가 거의 매주 신규 모델을 흡수한다"는 기존 관찰에 "그만큼 핵심 라이브러리 간 결합도도 높아 회귀가 빠르게 발생하고 빠르게 고쳐진다"는 보조 관찰을 더합니다. 같은 주 vLLM v0.34.0(2026-11-16, 원문 확인)도 Mistral Large 4·MiniMax-M3.1-Flash 등 신규 모델 10종 지원을 추가해, 서빙 엔진의 신모델 흡수 속도가 추격의 실질적 전제조건이라는 기존 판단을 다시 뒷받침합니다(vLLM v0.34.0의 아키텍처 변경 자체는 `topics/infra-cost.md`에 이미 기록). (sources/2026-11/2026-11-23.md, sources/2026-11/2026-11-25.md)
+- (2026-11-29 갱신) llama.cpp v1.1.0(2026-11-26, 원문 확인)이 기존 `llama_batch` API를 deprecated 처리하고(`llama_batch_ext` 권장), 채팅 파싱을 텍스트 매칭 대신 특수 토큰 기준으로 전환하며 Web UI를 "Llama Chat"으로 재설계(`npx @ggml-org/llama-chat`로 독립 실행 가능)했습니다. Inkling 2, Domyn Edge 4B, Zaya1 8B, MiniMax-M3.1 등 다수 신규 모델 지원도 함께 추가돼, 로컬 추론 엔진이 모델 지원뿐 아니라 사용자 인터페이스까지 빠르게 흡수·개편하는 사례를 더합니다. (sources/2026-11/2026-11-27.md)
 
 ## Watch Items
 
@@ -47,6 +49,10 @@ open-weight 모델, 주요 프레임워크, 도구 생태계와 관련된 누적
 - [llama.cpp v0.8.0 릴리스](../sources/2026-10/2026-10-29.md#ggml-orgllamacpp-v080-릴리스--liquidai-lfm3-계열-모델-지원-v1realtimetts-엔드포인트-추가-cli---model--hf-필수화)
 - [Hugging Face Transformers v5.23.0](../sources/2026-11/2026-11-16.md#hugging-face-transformers-v5230-배포--신규-모델-7종-추가-export가-재사용형-exportedmodel로-개편)
 - [LangChain 1.5.0 릴리스](../sources/2026-11/2026-11-17.md#langchain-150-릴리스--python-310-지원-종료-modelroutermiddlewarebeta-버전-귀속-불일치-해소)
+- [Hugging Face Transformers v5.24.0](../sources/2026-11/2026-11-23.md#hugging-face-transformers-v5240--캐시-네이밍-통합-신규-모델-7종-추가omnilingual-asr-exaone-공식-지원-포함)
+- [vLLM v0.34.0 릴리스](../sources/2026-11/2026-11-23.md#vllm-v0340-릴리스--extensible-kv-cache-기본화-model-runner-v2-전환-신규-모델-10종-지원)
+- [Hugging Face Transformers v5.24.1](../sources/2026-11/2026-11-25.md#hugging-face-transformers-v5241--v5240의-vllm-호환성-회귀-패치)
+- [llama.cpp v1.1.0](../sources/2026-11/2026-11-27.md#llamacpp-v110--llama_batch-api-deprecated-서버web-ui-대규모-개편)
 
 ## Open Questions
 
