@@ -1,7 +1,7 @@
 ---
 title: "Agents"
 topic: agents
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-06
 ---
 
 # Agents
@@ -64,6 +64,7 @@ last_reviewed: 2026-11-29
 - (2026-11-22 추가) MCP 공식 레퍼런스 서버(`mcp-server-git`, `server-filesystem`, `server-everything` 등)에서 보안 패치가 두 번 연속(v2.4.0 11-11, v2.5.0 11-18) 나왔고, v2.5.0은 취약점 8건을 수정했습니다. Trial의 "원격 sandbox 또는 격리된 terminal 기반 에이전트 실행"이 이런 레퍼런스 구현에 의존한다면, 반복되는 보안 패치 자체를 그 신뢰 판단에 포함해야 합니다. (sources/2026-11/2026-11-19.md)
 - (2026-11-29 추가) Claude Code v2.1.330~332(11-20~11-25)가 이어지며 "하네스가 기능별로 자동화와 통제를 번갈아 조정한다"는 기존 관찰이 계속됐습니다. v2.1.330은 `rm`이 루트/홈/최상위 폴더를 대상으로 할 때 승인을 요구하도록 바꾸는 동시에(통제 강화) 반복 예약 작업과 `/loop`의 최대 실행 기간을 7일에서 30일로 늘렸습니다(자동화 확대, 기존 작업은 7일 유지). v2.1.331은 보안·정책성 변경 없이 MCP 툴 호출이 최대 30분간 멈추던 문제 등 안정성 수정 위주였습니다. v2.1.332는 MCP 서버의 스킬(베타) 지원과, 스킬/명령이 인라인 셸 명령을 로드할 때 거부할 수 있는 `PreSkillShellCommand` 훅(통제 강화)을 추가했고, Microsoft Foundry·Google Cloud Agent Platform의 기본 모델을 Sonnet 5.5로 올렸습니다. (sources/2026-11/2026-11-23.md, sources/2026-11/2026-11-24.md, sources/2026-11/2026-11-26.md)
 - (2026-11-29 추가) MCP가 공식 오픈소스화 2주년을 맞아 생태계 규모와 로드맵을 메인테이너가 직접 정리했습니다(2026-11-24, 원문 확인). SDK 월간 다운로드가 1년 전 약 9천만 회에서 7억 회 이상으로 늘었고, 스펙은 2025-03(원격서버·인가)→2025-06(elicitation)→2026-07(stateless MCP)→2026-10(Skills over MCP 베타)→2026-11(Events 베타) 순으로 확장됐으며 차기 스펙은 2027-03 목표입니다. 진행 중인 작업으로 파일 업로드/다운로드 extension과 에이전트 자체 ID 인가 확장이 언급돼, Watchlist의 "MCP 사양과 거버넌스" 항목과 Open Questions의 "agent workflow를 실험한다면 어떤 local sandbox와 권한 정책을 기본값으로 둘 것인가?"에 구체적 재료를 더합니다. 다운로드·기여자 수치는 메인테이너 자체 집계로 독립 검증은 없습니다. (sources/2026-11/2026-11-25.md)
+- (2026-12-06 추가) Claude Code v2.1.333~336(11-30~12-03)이 이어지며 "하네스가 기능별로 자동화와 통제를 번갈아 조정한다"는 기존 관찰이 계속됐습니다. v2.1.333은 mod(plugin) API를 OpenTelemetry 이벤트·compare-and-set·스트리밍·session 이벤트·도구 read-only/destructive trait 지정 등으로 크게 확장하고(개선 32건, 버그 수정 163건) `/code-review`의 REVIEW.md 지원과 workflow 개별 agent 정지 기능을 추가했습니다. v2.1.334는 클라우드 예약 작업에 cron 반복 실행과 롤백 확인창을 더하면서(자동화 확대) `PostToolUse`가 되돌릴 수 없는 도구 호출을 거부하게 하고 Team/Enterprise의 Git 공급자 제한 설정을 추가했습니다(통제 강화). 같은 릴리스가 1M-context 모델의 auto-compact 기본 임계값을 약 400K로 낮춰 Adopt의 "LLM 전처리·후처리 경계 설계" 판단과 다시 맞닿습니다. v2.1.335/336은 `claude mcp add --web`(터미널에서 바로 원격 MCP 서버를 커넥터로 추가)·`/claude-api harness-audit`(구형 모델용 harness 코드 진단) 같은 자동화 확장과 computer use 승인 2시간 만료·macOS computer use 안전 규칙 강화·Auto 모드의 명령 검토 확대 같은 통제를 같은 배치에서 함께 냈고, Enterprise Admin Console이 조직의 훅·상태줄 설정과 Bedrock/Mantle/Google Cloud Agent Platform/Microsoft Foundry 등 멀티플랫폼 base URL까지 관리하도록 확대됐습니다. (sources/2026-12/2026-12-01.md#claude-code-v21333--code-review에-reviewmd-지원-workflow-개별-agent-정지-modplugin-api-대규모-확장, sources/2026-12/2026-12-02.md#claude-code-v21334--클라우드-예약-작업-cron-반복-실행-code-review-폴더-단위-reviewmd-auto-compact-임계값-하향, sources/2026-12/2026-12-04.md#claude-code-v21335--v21336--enterprise-admin-console-통합-확대-computer-use-안전-규칙-강화-mcp-원격-커넥터-추가)
 
 ## Patterns
 
@@ -151,6 +152,9 @@ last_reviewed: 2026-11-29
 - [Claude Code v2.1.331](../../sources/2026-11/2026-11-24.md#claude-code-v21331-배포--vscode-확장-안정성-중심-버그-수정-mcp-툴-호출-멈춤-수정)
 - [MCP 2주년 회고](../../sources/2026-11/2026-11-25.md#mcp-공식-오픈소스화-2주년-회고--sdk-월간-다운로드-7억-회-차기-스펙-2027-03-예고)
 - [Claude Code v2.1.332](../../sources/2026-11/2026-11-26.md#claude-code-v21332-배포--mcp-서버-스킬베타-preskillshellcommand-훅-기본-모델-sonnet-55로-변경)
+- [Claude Code v2.1.333](../../sources/2026-12/2026-12-01.md#claude-code-v21333--code-review에-reviewmd-지원-workflow-개별-agent-정지-modplugin-api-대규모-확장)
+- [Claude Code v2.1.334](../../sources/2026-12/2026-12-02.md#claude-code-v21334--클라우드-예약-작업-cron-반복-실행-code-review-폴더-단위-reviewmd-auto-compact-임계값-하향)
+- [Claude Code v2.1.335/v2.1.336](../../sources/2026-12/2026-12-04.md#claude-code-v21335--v21336--enterprise-admin-console-통합-확대-computer-use-안전-규칙-강화-mcp-원격-커넥터-추가)
 
 ## Open Questions
 
