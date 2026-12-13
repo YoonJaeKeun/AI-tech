@@ -1,7 +1,7 @@
 ---
 title: "Open Source Ecosystem"
 topic: open-source
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-13
 ---
 
 # Open Source Ecosystem
@@ -25,6 +25,7 @@ open-weight 모델, 주요 프레임워크, 도구 생태계와 관련된 누적
 - (2026-11-29 갱신) Hugging Face Transformers v5.24.0(2026-11-21, 원문 확인)이 캐시 네이밍을 `cache`로 통일(하위호환 유지)하고 신규 모델 7종(Meta의 Omnilingual ASR, LG AI연구원 EXAONE 3.0/3.5/Deep의 공식 지원 등)을 추가했는데, 하루도 안 돼 vLLM 호환성 회귀가 발견돼 v5.24.1(11-24, 원문 확인)로 바로 패치됐습니다. "프레임워크가 거의 매주 신규 모델을 흡수한다"는 기존 관찰에 "그만큼 핵심 라이브러리 간 결합도도 높아 회귀가 빠르게 발생하고 빠르게 고쳐진다"는 보조 관찰을 더합니다. 같은 주 vLLM v0.34.0(2026-11-16, 원문 확인)도 Mistral Large 4·MiniMax-M3.1-Flash 등 신규 모델 10종 지원을 추가해, 서빙 엔진의 신모델 흡수 속도가 추격의 실질적 전제조건이라는 기존 판단을 다시 뒷받침합니다(vLLM v0.34.0의 아키텍처 변경 자체는 `topics/infra-cost.md`에 이미 기록). (sources/2026-11/2026-11-23.md, sources/2026-11/2026-11-25.md)
 - (2026-11-29 갱신) llama.cpp v1.1.0(2026-11-26, 원문 확인)이 기존 `llama_batch` API를 deprecated 처리하고(`llama_batch_ext` 권장), 채팅 파싱을 텍스트 매칭 대신 특수 토큰 기준으로 전환하며 Web UI를 "Llama Chat"으로 재설계(`npx @ggml-org/llama-chat`로 독립 실행 가능)했습니다. Inkling 2, Domyn Edge 4B, Zaya1 8B, MiniMax-M3.1 등 다수 신규 모델 지원도 함께 추가돼, 로컬 추론 엔진이 모델 지원뿐 아니라 사용자 인터페이스까지 빠르게 흡수·개편하는 사례를 더합니다. (sources/2026-11/2026-11-27.md)
 - (2026-12-06 갱신) Hugging Face Transformers v5.25.0(2026-12-01, 원문 확인)이 신규 모델 다수(Ergo, Kolibri 1.1, MiniCPM5-15B-A2.5B, PI0.5, Param2Moe, LLaVA-OneVision-1.5, Ovis2.5 등)를 추가하고 `kernels` 패키지를 기본 의존성으로 전환했으며, Mamba/linear attention 핵심 연산을 분리된 kernelizable 단계로 바꿔 vLLM 등 외부 런타임이 커널을 교체할 수 있게 했습니다. 바로 다음날 v5.25.1(2026-12-02, 원문 확인)이 chat 템플릿 sanitization·Gemma 4 tensor-parallelism 버그를 고치는 patch를 냈습니다. "프레임워크가 거의 매주 신규 모델을 흡수한다"는 기존 관찰의 연속입니다. (sources/2026-12/2026-12-02.md#transformers-v5250--신규-모델-다수-kernels-기본-의존성-전환-mambalinear-attention-kernelizable-분리, sources/2026-12/2026-12-03.md#transformers-v5251--chat-템플릿-sanitization-gemma-4-tensor-parallelism-버그-커널-업데이트)
+- (2026-12-13 갱신) Hugging Face Transformers가 v5.26.0(2026-12-04, 원문 확인)에서 Qwen4·Qwen4 MoE, Molmo3(Ai2 VLM), WeatherNext 2(Google 기상예측), Liquid Codec(LFM3-Audio용 음성 코덱)을 추가하고 RotaryEmbedding·Indexer 컴포넌트를 리팩터(breaking)했습니다. 사흘 뒤 v5.27.0(2026-12-07, 원문 확인)은 Cohere ASR v2(14개 언어 전사 음성인식)를 추가하고 Flash Attention이 mask overlay를 조용히 무시하지 않고 에러를 내도록 바꿔(breaking) MXFP4 GPT-OSS용 MegaBlocks MoE 커널 CPU/XPU 복원 등 버그를 고쳤습니다. "프레임워크가 거의 매주 신규 모델을 흡수한다"는 기존 관찰의 연속입니다. (sources/2026-12/2026-12-07.md, sources/2026-12/2026-12-08.md)
 
 ## Watch Items
 
@@ -54,6 +55,8 @@ open-weight 모델, 주요 프레임워크, 도구 생태계와 관련된 누적
 - [vLLM v0.34.0 릴리스](../sources/2026-11/2026-11-23.md#vllm-v0340-릴리스--extensible-kv-cache-기본화-model-runner-v2-전환-신규-모델-10종-지원)
 - [Hugging Face Transformers v5.24.1](../sources/2026-11/2026-11-25.md#hugging-face-transformers-v5241--v5240의-vllm-호환성-회귀-패치)
 - [llama.cpp v1.1.0](../sources/2026-11/2026-11-27.md#llamacpp-v110--llama_batch-api-deprecated-서버web-ui-대규모-개편)
+- [Hugging Face Transformers v5.26.0](../sources/2026-12/2026-12-07.md)
+- [Hugging Face Transformers v5.27.0](../sources/2026-12/2026-12-08.md)
 
 ## Open Questions
 

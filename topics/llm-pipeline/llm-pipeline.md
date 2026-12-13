@@ -1,7 +1,7 @@
 ---
 title: "LLM Pipeline (전처리·후처리)"
 topic: llm-pipeline
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-13
 ---
 
 # LLM Pipeline — 전처리와 후처리
@@ -67,6 +67,7 @@ LLM 호출 하나를 실제로 성립시키는 입력·출력 처리 파이프�
 - (2026-10-11 추가) LangChain이 `langchain-openai`에 OpenAI Decisions API 베타 래퍼를 추가했습니다(2026-10-08 PR 병합, 원문 확인, confidence: medium — Decisions API 자체의 1차 발표는 검증하지 않음). `OpenAIAutoModeMiddleware`(도구 호출이 위험한지 판단해 거부 시 차단)와 `OpenAIModelRouterMiddleware`(선택지별로 다른 모델에 라우팅)를 프레임워크 미들웨어로 표준화한 사례로, "도구 호출 위험 판단"과 "출력 가드레일"([후처리](postprocessing.md) 참고)이 벤더(OpenAI) API에서 프레임워크(LangChain) 미들웨어로 내려오는 흐름을 보여줍니다. 베타 단계라 실제 안정성·오탐율은 다음 로그에서 더 볼 필요가 있습니다. (sources/2026-10/2026-10-09.md)
 - (2026-11-29 추가) LangChain이 코어가 아닌 파트너/통합 패키지 10종(langchain-text-splitters, langchain-huggingface, langchain-qdrant 등)을 한꺼번에 릴리스하며(2026-11-23, 원문 확인) Core에 `reasoning_effort`를 표준 chat model 파라미터로 추가했습니다. 추론 강도 조절이 벤더별 개별 옵션이 아니라 프레임워크 공통 파라미터로 표준화되는 사례로, [후처리](postprocessing.md)가 다루는 "모델 내부 레벨" 설정이 애플리케이션 레벨 API로 한 단계 더 끌어올려지는 흐름입니다. 같은 릴리스에서 EOL된 Python 3.10 지원 제거와 `pygments>=2.20.0`(CVE-2026-4539) 보안 패치도 함께 적용됐습니다. (sources/2026-11/2026-11-24.md)
 - (2026-12-06 추가) LiteLLM 메인라인이 구조화 출력 정합성을 두 patch에 걸쳐 보강했습니다. v1.112.0(2026-12-01, 원문 확인)이 stable로 확정되며 GPT Converse가 `text.format.strict`도 함께 전송하고 GovCloud Claude가 Bedrock 네이티브 구조화 출력을 쓰도록 바꾸고 Gemini 스키마의 `const` 필드 누락 버그를 고쳤으며, 통합 벡터 스토어 검색에 YAML 기반 fallback과 네이티브 passthrough failover를 추가했습니다. v1.112.1(2026-12-02, 원문 확인)은 MCP OAuth 토큰이 동시에 갱신되거나 provider 장애 상황에서 요청이 멈추던(hang) 버그를 고쳤습니다. 별도 LTS 브랜치 v1.108.24(2026-12-03, 원문 확인)는 Claude 5 계열에서 `reasoning_effort: "none"`을 보내도 실제로는 thinking이 꺼지지 않으면서 과금만 되던 버그를 고쳤습니다 — [후처리](postprocessing.md)의 구조화 출력 검증과는 별개로, **전처리에서 지정한 설정이 모델 내부에 실제로 반영되는지 자체가 숨은 비용 요인**이 될 수 있음을 보여주는 사례입니다. 같은 날 LangChain core 1.9.0(원문 확인)은 모델 프로필에 prompt-cache 정책을 노출하는 기능을 추가해, [전처리](preprocessing.md)의 캐싱 준비(prefix caching) 설정이 프레임워크 표준 API로 한 단계 더 내려오는 흐름을 더합니다. (sources/2026-12/2026-12-02.md#litellm-v11120--구조화-출력-정합성-개선-통합-벡터-스토어-검색-fallbackfailover-추가, sources/2026-12/2026-12-03.md#litellm-v11121--mcp-oauth-토큰-갱신-경쟁-상태hang-수정, sources/2026-12/2026-12-04.md#litellm-v110824-lts--reasoning_effort-claude-5-과금-버그-수정-bedrock-converse-null-스키마-버그-수정, sources/2026-12/2026-12-04.md#langchain-core-190--basemessage-기본-id-부여-모델-프로필에-prompt-cache-정책-노출)
+- (2026-12-13 추가) LiteLLM 메인라인이 v1.112.2(12-07)→v1.112.3(12-07)→v1.113.0(12-08)→v1.113.1(12-09)로, LTS가 v1.108.25→v1.108.29(12-07~12-09)로, 메인터넌스 브랜치 v1.112.4(12-10)까지 거의 매일 패치됐습니다. v1.113.0(원문 확인)에서 Rust 기반 게이트웨이가 config 파일+DB 설정으로 부팅해 spend log 기록·rate limit 강제·`/v1/messages` 네이티브 가격 계산을 지원하도록 확장되고, Presidio 가드레일이 tool call 내 PII도 마스킹하도록 바뀌었습니다(breaking) — [후처리](postprocessing.md)의 출력 가드레일이 도구 호출 인자까지 범위를 넓히는 사례입니다. v1.108.27(원문 확인)은 Anthropic 스트리밍 구조화 출력에서 숫자가 `Infinity`로 바뀌던 버그를 고쳐, [후처리](postprocessing.md)의 구조화 출력 검증이 왜 프레임워크 기능이 아니라 아키텍처의 뼈대로 다뤄져야 하는지를 보여주는 구체 사례를 더합니다. LangChain도 core 1.9.1(12-07)→1.9.4(12-10), langchain 1.5.3(12-09)→1.6.0(12-10)으로 이어지며, 1.6.0(원문 확인)에서 클라이언트 측 `ToolSearchMiddleware`(사용자별 검색, 임베딩 기반 retriever·네이티브 tool search 모드 지원)를 추가했습니다 — [전처리](preprocessing.md)의 "컨텍스트 조립·예산 관리"(도구 목록을 전체 주입하는 대신 검색으로 좁히는 방식)를 프레임워크 기본 미들웨어로 구현한 사례입니다. (sources/2026-12/2026-12-07.md, sources/2026-12/2026-12-08.md, sources/2026-12/2026-12-09.md, sources/2026-12/2026-12-10.md, sources/2026-12/2026-12-11.md)
 
 ## Open Questions
 

@@ -1,7 +1,7 @@
 ---
 title: "Agents"
 topic: agents
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-13
 ---
 
 # Agents
@@ -65,6 +65,8 @@ last_reviewed: 2026-12-06
 - (2026-11-29 추가) Claude Code v2.1.330~332(11-20~11-25)가 이어지며 "하네스가 기능별로 자동화와 통제를 번갈아 조정한다"는 기존 관찰이 계속됐습니다. v2.1.330은 `rm`이 루트/홈/최상위 폴더를 대상으로 할 때 승인을 요구하도록 바꾸는 동시에(통제 강화) 반복 예약 작업과 `/loop`의 최대 실행 기간을 7일에서 30일로 늘렸습니다(자동화 확대, 기존 작업은 7일 유지). v2.1.331은 보안·정책성 변경 없이 MCP 툴 호출이 최대 30분간 멈추던 문제 등 안정성 수정 위주였습니다. v2.1.332는 MCP 서버의 스킬(베타) 지원과, 스킬/명령이 인라인 셸 명령을 로드할 때 거부할 수 있는 `PreSkillShellCommand` 훅(통제 강화)을 추가했고, Microsoft Foundry·Google Cloud Agent Platform의 기본 모델을 Sonnet 5.5로 올렸습니다. (sources/2026-11/2026-11-23.md, sources/2026-11/2026-11-24.md, sources/2026-11/2026-11-26.md)
 - (2026-11-29 추가) MCP가 공식 오픈소스화 2주년을 맞아 생태계 규모와 로드맵을 메인테이너가 직접 정리했습니다(2026-11-24, 원문 확인). SDK 월간 다운로드가 1년 전 약 9천만 회에서 7억 회 이상으로 늘었고, 스펙은 2025-03(원격서버·인가)→2025-06(elicitation)→2026-07(stateless MCP)→2026-10(Skills over MCP 베타)→2026-11(Events 베타) 순으로 확장됐으며 차기 스펙은 2027-03 목표입니다. 진행 중인 작업으로 파일 업로드/다운로드 extension과 에이전트 자체 ID 인가 확장이 언급돼, Watchlist의 "MCP 사양과 거버넌스" 항목과 Open Questions의 "agent workflow를 실험한다면 어떤 local sandbox와 권한 정책을 기본값으로 둘 것인가?"에 구체적 재료를 더합니다. 다운로드·기여자 수치는 메인테이너 자체 집계로 독립 검증은 없습니다. (sources/2026-11/2026-11-25.md)
 - (2026-12-06 추가) Claude Code v2.1.333~336(11-30~12-03)이 이어지며 "하네스가 기능별로 자동화와 통제를 번갈아 조정한다"는 기존 관찰이 계속됐습니다. v2.1.333은 mod(plugin) API를 OpenTelemetry 이벤트·compare-and-set·스트리밍·session 이벤트·도구 read-only/destructive trait 지정 등으로 크게 확장하고(개선 32건, 버그 수정 163건) `/code-review`의 REVIEW.md 지원과 workflow 개별 agent 정지 기능을 추가했습니다. v2.1.334는 클라우드 예약 작업에 cron 반복 실행과 롤백 확인창을 더하면서(자동화 확대) `PostToolUse`가 되돌릴 수 없는 도구 호출을 거부하게 하고 Team/Enterprise의 Git 공급자 제한 설정을 추가했습니다(통제 강화). 같은 릴리스가 1M-context 모델의 auto-compact 기본 임계값을 약 400K로 낮춰 Adopt의 "LLM 전처리·후처리 경계 설계" 판단과 다시 맞닿습니다. v2.1.335/336은 `claude mcp add --web`(터미널에서 바로 원격 MCP 서버를 커넥터로 추가)·`/claude-api harness-audit`(구형 모델용 harness 코드 진단) 같은 자동화 확장과 computer use 승인 2시간 만료·macOS computer use 안전 규칙 강화·Auto 모드의 명령 검토 확대 같은 통제를 같은 배치에서 함께 냈고, Enterprise Admin Console이 조직의 훅·상태줄 설정과 Bedrock/Mantle/Google Cloud Agent Platform/Microsoft Foundry 등 멀티플랫폼 base URL까지 관리하도록 확대됐습니다. (sources/2026-12/2026-12-01.md#claude-code-v21333--code-review에-reviewmd-지원-workflow-개별-agent-정지-modplugin-api-대규모-확장, sources/2026-12/2026-12-02.md#claude-code-v21334--클라우드-예약-작업-cron-반복-실행-code-review-폴더-단위-reviewmd-auto-compact-임계값-하향, sources/2026-12/2026-12-04.md#claude-code-v21335--v21336--enterprise-admin-console-통합-확대-computer-use-안전-규칙-강화-mcp-원격-커넥터-추가)
+- (2026-12-13 추가) Claude Code v2.1.337~v2.1.345(12-04~12-10)가 이어지며 "자율 확장 + 통제 강화 동시 진행" 패턴이 이번 주에는 같은 메커니즘(auto mode의 내장 safety check) 안에서 정반대 방향으로 부딪혔습니다. v2.1.339(12-07)가 "서버 측 대체 검사가 없는 게이트웨이 경유 세션"을 대상으로 auto mode 내장 safety check의 단계적 종료를 예고했는데, 바로 다음 릴리스인 v2.1.340(12-08)이 거꾸로 safety check가 MCP 서버의 브라우저·시뮬레이터 액션에 대해 다른 allow 규칙보다 우선해 차단하도록 강화했습니다. v2.1.341/v2.1.345(12-09/10)는 샌드박스가 저장된 SSH·클라우드 로그인 정보를 기본적으로 읽지 못하게 막고, 잘못된 managed `sandbox` 설정을 더 이상 무시하지 않고 명령을 제한·차단하는 breaking change를 추가했습니다(Vertex Workforce Identity·Foundry Entra ID 로그인도 함께 추가). v2.1.337(12-04)은 스킬의 백그라운드 실행을 허용하면서도 auto mode가 액션을 점검할 수 없으면 기본적으로 실패 처리하도록 바꿔, 역시 같은 릴리스 안에서 자율성과 통제가 함께 늘었습니다. "안전 검사 종료 예고가 실제로 어떻게 구현되는지"는 Hold의 "감사 로그와 rollback 전략이 없는 완전 자율 업무 실행" 판단에 직접 걸리는 지점이라 다음 릴리스에서 계속 지켜볼 필요가 있습니다. (sources/2026-12/2026-12-07.md, sources/2026-12/2026-12-08.md, sources/2026-12/2026-12-09.md, sources/2026-12/2026-12-11.md)
+- (2026-12-13 추가) Claude Developer Platform의 Managed Agents가 Amazon Bedrock에서도 베타로 제공되기 시작했습니다(2026-12-01, 원문 확인). 운영·과금은 AWS가 맡고 접근 제어는 AWS IAM을 통해 이뤄지는 구조로, Anthropic 자체 계정이 아니라 AWS 계정 거버넌스 아래로 Managed Agents 범위가 넓어진 사례입니다. 같은 release notes 페이지에서 확인한 Terraform provider(`anthropics/anthropic`, beta)는 workspace·service account·WIF issuer·Managed Agents 리소스(agent/environment/vault/skill)를 IaC로 관리할 수 있게 합니다. Trial의 "원격 sandbox 또는 격리된 terminal 기반 에이전트 실행"이 어떤 거버넌스 아래서 운영되는지를 보여주는 구체적 사례이며, Watchlist의 MCP enterprise auth 강화 관찰과 같은 방향("누가 에이전트를 운영·과금·통제하는가")입니다. (sources/2026-12/2026-12-07.md)
 
 ## Patterns
 
@@ -155,6 +157,11 @@ last_reviewed: 2026-12-06
 - [Claude Code v2.1.333](../../sources/2026-12/2026-12-01.md#claude-code-v21333--code-review에-reviewmd-지원-workflow-개별-agent-정지-modplugin-api-대규모-확장)
 - [Claude Code v2.1.334](../../sources/2026-12/2026-12-02.md#claude-code-v21334--클라우드-예약-작업-cron-반복-실행-code-review-폴더-단위-reviewmd-auto-compact-임계값-하향)
 - [Claude Code v2.1.335/v2.1.336](../../sources/2026-12/2026-12-04.md#claude-code-v21335--v21336--enterprise-admin-console-통합-확대-computer-use-안전-규칙-강화-mcp-원격-커넥터-추가)
+- [Claude Code v2.1.337](../../sources/2026-12/2026-12-07.md)
+- [Claude Managed Agents on Amazon Bedrock (beta)](../../sources/2026-12/2026-12-07.md)
+- [Claude Code v2.1.339](../../sources/2026-12/2026-12-08.md)
+- [Claude Code v2.1.340](../../sources/2026-12/2026-12-09.md)
+- [Claude Code v2.1.341/v2.1.345](../../sources/2026-12/2026-12-11.md)
 
 ## Open Questions
 
