@@ -1,7 +1,7 @@
 ---
 title: "Infra / Cost"
 topic: infra-cost
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-20
 ---
 
 # Infra / Cost
@@ -23,6 +23,7 @@ last_reviewed: 2026-12-13
 - (2026-11-22 갱신) llama.cpp v1.0.0(2026-11-13, 원문 확인)이 semantic versioning 체제로 major 버전을 전환하며 deprecated 함수 35개 제거 등 breaking change 다수, FP8 KV 캐시, MoE 전문가 host memory 캐시를 추가했습니다. vLLM도 v0.34.0(2026-11-16, 원문 확인)에서 KV 캐시 기본값을 워밍업 후 실제 남은 메모리 기준으로 확장하고 Model Runner V1을 제거해 V2를 유일한 GPU 러너로 전환했습니다(기본 block size 16→64 등 breaking change 포함). vLLM v0.34.0은 2026-11-17 로그가 "release 본문이 비어 있다"는 이유로 제외했던 판단을 2026-11-18 로그가 같은 페이지를 다시 열어 정정한 사례이기도 합니다. 두 서빙 엔진이 나란히 major 전환점을 지나간다는 점에서, "서빙 소프트웨어 업그레이드 추적 비용이 과소평가되기 쉽다"는 기존 판단을 다시 뒷받침합니다. (sources/2026-11/2026-11-18.md)
 - (2026-12-13 갱신) 서빙 엔진 축에 세 번째 사례가 들어왔습니다. SGLang이 v1.0.0(2026-12-04, 원문 확인)으로 0.5 시리즈를 정리하고 1.x 라인을 시작했습니다 — deprecated 설정은 조용히 보정되지 않고 startup 실패/4xx 에러로 처리되고, `sgl-router` 0.1.0이 `sgl-model-gateway`를 대체했으며, GB300에서 DeepSeek-V4.1-Flash PD serving 처리량이 최대 59% 향상됐다고(벤더 자체 보고) 밝혔습니다. "1.0은 1.x 라인을 시작하지만 호환성 정책 문서는 아직 없다"는 점은 vLLM·llama.cpp에 이어 세 번째 서빙 엔진에서도 "업그레이드 추적 비용이 과소평가되기 쉽다"는 기존 판단을 다시 뒷받침합니다. vLLM도 v0.35.0(2026-12-08, 원문 확인)에서 GB300/MI300X/Blackwell 처리량 최적화(GLM-5.3-Flash GB300 +27%, DeepSeek-V4.1-Flash MI300X 디코드 약 2.16배 등, 모두 벤더 자체 보고)와 Kimi K3.1 Pro 등 day-0 모델 지원을 추가하면서, Mamba1 모델·`lm-format-enforcer` 백엔드·일부 레거시 모델/플래그를 제거하는 breaking change도 함께 냈습니다. (sources/2026-12/2026-12-07.md, sources/2026-12/2026-12-09.md)
 - (2026-12-13 갱신) Anthropic API에서 Claude Sonnet 4.5·Opus 4.8 Fast mode가 완전히 retire됐습니다(2026-11-30, 원문 확인 — 확장 창 자료). `claude-sonnet-4-5`/`claude-sonnet-4-5-20250929` 요청은 에러를 반환하고, Opus 4.8에 `speed: "fast"`를 요청해도 에러가 납니다. Fast mode를 쓰던 Managed Agents는 새 버전 생성이 필요합니다. Watch Items의 "frontier 모델 가격 인하와 tier 재편"이 이번에는 구형 tier의 완전 폐쇄(breaking change)로 구체화된 사례이며, 하위 호환을 위한 LangChain 쪽 교체 처리(`topics/llm-pipeline/llm-pipeline.md` 참고)로 통합 레이어까지 전파됐습니다. (sources/2026-12/2026-12-07.md)
+- (2026-12-20 갱신) llama.cpp v1.2.0(2026-12-16, 원문 확인)이 MoE 캐시 최적화(decode 시 prefill scratch space 재사용, pinned host experts)와 `llama-server` service mode를 추가해, vLLM·SGLang이 이번 주 정체된 사이 서빙 소프트웨어 자체가 비용 효율에 직접 영향을 준다는 기존 판단을 뒷받침하는 가장 눈에 띄는 사례가 됐습니다. (sources/2026-12/2026-12-17.md)
 
 ## Notable Systems
 
@@ -37,6 +38,7 @@ last_reviewed: 2026-12-13
 - vLLM v0.34.0 (2026-11-16 태그): KV 캐시 기본값이 워밍업 후 실제 남은 메모리 기준으로 확장, Model Runner V1 제거(V2 단독 GPU 러너로 전환), 기본 block size 16→64·ROCm 7.2 이미지 제공 중단 등 breaking change. 1,061 커밋·기여자 412명(신규 120명) 참여. 원문(GitHub 릴리스 페이지)을 직접 확인했습니다. (sources/2026-11/2026-11-18.md)
 - SGLang v1.0.0 (2026-12-04 태그): 0.5 시리즈 정리, 1.x 라인 시작, deprecated 설정 제거(startup 실패/4xx로 처리), `sgl-router` 0.1.0, 실험적 Rust frontend server, GB300 DeepSeek-V4.1-Flash PD serving 처리량 최대 59% 향상(벤더 자체 보고), Kimi-K3.1-Pro 등 신규 모델 12종 지원. 원문(GitHub 릴리스 페이지)을 직접 확인했습니다. (sources/2026-12/2026-12-07.md)
 - vLLM v0.35.0 (2026-12-08 태그): GB300/MI300X/Blackwell 처리량 최적화(모두 벤더 자체 보고 수치), Kimi K3.1 Pro 등 day-0 모델 지원, Mamba1·`lm-format-enforcer`·일부 레거시 모델/플래그 제거(breaking), Docker 기본 Python 3.14·CUDA 13.2.1 상향. 원문(GitHub 릴리스 페이지)을 직접 확인했습니다. (sources/2026-12/2026-12-09.md)
+- llama.cpp v1.2.0 (2026-12-16 태그): MoE 캐시가 작은 배치에서 그래프 내 조회/채움을 수행하고 decode 시 prefill scratch space를 캐시로 재사용, pinned host experts(`-lm auto`) 지원. `llama-server`에 service mode(소켓 제어 엔드포인트, `/service/*` 라우트) 추가, ggml v1.3.0(PTQ1_0 ternary quantization, Metal/Vulkan 네이티브 FP8, Vulkan 온디맨드 셰이더 컴파일, RPC 프로토콜 v12). 원문(GitHub 릴리스 페이지)을 직접 확인했습니다. (sources/2026-12/2026-12-17.md)
 
 ## Watch Items
 
@@ -69,6 +71,7 @@ last_reviewed: 2026-12-13
 - [SGLang v1.0.0 릴리스](../sources/2026-12/2026-12-07.md)
 - [Anthropic API 업데이트 모음 (Sonnet 4.5/Opus 4.8 fast mode retire)](../sources/2026-12/2026-12-07.md)
 - [vLLM v0.35.0 릴리스](../sources/2026-12/2026-12-09.md)
+- [llama.cpp v1.2.0 릴리스](../sources/2026-12/2026-12-17.md)
 
 ## Open Questions
 

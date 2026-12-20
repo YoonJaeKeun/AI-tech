@@ -1,7 +1,7 @@
 ---
 title: "Agents"
 topic: agents
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-20
 ---
 
 # Agents
@@ -67,6 +67,8 @@ last_reviewed: 2026-12-13
 - (2026-12-06 추가) Claude Code v2.1.333~336(11-30~12-03)이 이어지며 "하네스가 기능별로 자동화와 통제를 번갈아 조정한다"는 기존 관찰이 계속됐습니다. v2.1.333은 mod(plugin) API를 OpenTelemetry 이벤트·compare-and-set·스트리밍·session 이벤트·도구 read-only/destructive trait 지정 등으로 크게 확장하고(개선 32건, 버그 수정 163건) `/code-review`의 REVIEW.md 지원과 workflow 개별 agent 정지 기능을 추가했습니다. v2.1.334는 클라우드 예약 작업에 cron 반복 실행과 롤백 확인창을 더하면서(자동화 확대) `PostToolUse`가 되돌릴 수 없는 도구 호출을 거부하게 하고 Team/Enterprise의 Git 공급자 제한 설정을 추가했습니다(통제 강화). 같은 릴리스가 1M-context 모델의 auto-compact 기본 임계값을 약 400K로 낮춰 Adopt의 "LLM 전처리·후처리 경계 설계" 판단과 다시 맞닿습니다. v2.1.335/336은 `claude mcp add --web`(터미널에서 바로 원격 MCP 서버를 커넥터로 추가)·`/claude-api harness-audit`(구형 모델용 harness 코드 진단) 같은 자동화 확장과 computer use 승인 2시간 만료·macOS computer use 안전 규칙 강화·Auto 모드의 명령 검토 확대 같은 통제를 같은 배치에서 함께 냈고, Enterprise Admin Console이 조직의 훅·상태줄 설정과 Bedrock/Mantle/Google Cloud Agent Platform/Microsoft Foundry 등 멀티플랫폼 base URL까지 관리하도록 확대됐습니다. (sources/2026-12/2026-12-01.md#claude-code-v21333--code-review에-reviewmd-지원-workflow-개별-agent-정지-modplugin-api-대규모-확장, sources/2026-12/2026-12-02.md#claude-code-v21334--클라우드-예약-작업-cron-반복-실행-code-review-폴더-단위-reviewmd-auto-compact-임계값-하향, sources/2026-12/2026-12-04.md#claude-code-v21335--v21336--enterprise-admin-console-통합-확대-computer-use-안전-규칙-강화-mcp-원격-커넥터-추가)
 - (2026-12-13 추가) Claude Code v2.1.337~v2.1.345(12-04~12-10)가 이어지며 "자율 확장 + 통제 강화 동시 진행" 패턴이 이번 주에는 같은 메커니즘(auto mode의 내장 safety check) 안에서 정반대 방향으로 부딪혔습니다. v2.1.339(12-07)가 "서버 측 대체 검사가 없는 게이트웨이 경유 세션"을 대상으로 auto mode 내장 safety check의 단계적 종료를 예고했는데, 바로 다음 릴리스인 v2.1.340(12-08)이 거꾸로 safety check가 MCP 서버의 브라우저·시뮬레이터 액션에 대해 다른 allow 규칙보다 우선해 차단하도록 강화했습니다. v2.1.341/v2.1.345(12-09/10)는 샌드박스가 저장된 SSH·클라우드 로그인 정보를 기본적으로 읽지 못하게 막고, 잘못된 managed `sandbox` 설정을 더 이상 무시하지 않고 명령을 제한·차단하는 breaking change를 추가했습니다(Vertex Workforce Identity·Foundry Entra ID 로그인도 함께 추가). v2.1.337(12-04)은 스킬의 백그라운드 실행을 허용하면서도 auto mode가 액션을 점검할 수 없으면 기본적으로 실패 처리하도록 바꿔, 역시 같은 릴리스 안에서 자율성과 통제가 함께 늘었습니다. "안전 검사 종료 예고가 실제로 어떻게 구현되는지"는 Hold의 "감사 로그와 rollback 전략이 없는 완전 자율 업무 실행" 판단에 직접 걸리는 지점이라 다음 릴리스에서 계속 지켜볼 필요가 있습니다. (sources/2026-12/2026-12-07.md, sources/2026-12/2026-12-08.md, sources/2026-12/2026-12-09.md, sources/2026-12/2026-12-11.md)
 - (2026-12-13 추가) Claude Developer Platform의 Managed Agents가 Amazon Bedrock에서도 베타로 제공되기 시작했습니다(2026-12-01, 원문 확인). 운영·과금은 AWS가 맡고 접근 제어는 AWS IAM을 통해 이뤄지는 구조로, Anthropic 자체 계정이 아니라 AWS 계정 거버넌스 아래로 Managed Agents 범위가 넓어진 사례입니다. 같은 release notes 페이지에서 확인한 Terraform provider(`anthropics/anthropic`, beta)는 workspace·service account·WIF issuer·Managed Agents 리소스(agent/environment/vault/skill)를 IaC로 관리할 수 있게 합니다. Trial의 "원격 sandbox 또는 격리된 terminal 기반 에이전트 실행"이 어떤 거버넌스 아래서 운영되는지를 보여주는 구체적 사례이며, Watchlist의 MCP enterprise auth 강화 관찰과 같은 방향("누가 에이전트를 운영·과금·통제하는가")입니다. (sources/2026-12/2026-12-07.md)
+- (2026-12-20 추가) Claude Code v2.1.346~v2.1.349, v2.1.352(12-11~12-17 배포)가 이어지며 "자율 확장 + 통제 강화 동시 진행" 패턴이 계속됐습니다. 통제 강화 쪽: macOS/Linux/WSL에서 홈 디렉터리·디스크 전체를 대상으로 한 `rm`을 OS 레벨에서 차단(v2.1.347), self-hosted runner가 workspace trust 없이 git을 읽을 때 대부분의 clone 필터를 건너뛰도록 제한(v2.1.348, breaking)과 `EnterWorktree`가 세션이 시작하지 않은 서브모듈·레포를 거부하도록 변경(v2.1.352, breaking), 실험적 XAA sign-in 전체 제거(v2.1.352). 자율 확장 쪽: MCP에 장시간 실행 tool call을 위한 "tasks" 개념과 MCP 서버가 skills를 직접 제공하는 기능(둘 다 베타, v2.1.347), 세션당 동시 실행 가능 서브에이전트 기본 상한 20→64(v2.1.349), MCP 서버발 이벤트 구독의 30분 제한 해제와 `/code-review --stack`(스택된 브랜치 전체 리뷰, v2.1.352). Trial의 "subagent orchestration"·"원격/격리 실행" 축과 Hold의 "감사 로그와 rollback 전략이 없는 완전 자율 업무 실행" 경계 양쪽에 계속 구체 사례를 더하는 흐름입니다. (sources/2026-12/2026-12-14.md, sources/2026-12/2026-12-15.md, sources/2026-12/2026-12-16.md, sources/2026-12/2026-12-17.md, sources/2026-12/2026-12-18.md)
+- (2026-12-20 추가) Anthropic·Arm이 Model Hardware Standard(MHS, 에이전트가 물리 장비를 안전하게 조작하는 공유 규격)를 지난 1년간 공동개발해왔다고 공식화했습니다(2026-12-16, 원문 확인). Arm이 네트워킹 기능으로 단일 장치 제어를 대규모 디바이스 플릿으로 확장하고, 메모리·전력이 제한된 칩에서도 별도 릴레이 컴퓨터 없이 동작하도록 지원합니다. Infineon(칩 호환), NXP, Universal Robots(코봇 암 실사용), AWS(Strands Agents 툴킷 지원), Oracle(데이터센터·자동화 랩 로봇) 등으로 파트너 생태계가 넓어져, Trial의 "원격 sandbox 또는 격리된 terminal 기반 에이전트 실행"이 물리 하드웨어 제어로 확장되는 흐름을 보여줍니다. 향후 오픈소스화 예정이라고 재확인됐습니다. (sources/2026-12/2026-12-18.md)
 
 ## Patterns
 
@@ -78,6 +80,7 @@ last_reviewed: 2026-12-13
 - (2026-08-30 추가) subagent 결과가 실행 한도(예: maxTurns)에 도달해 잘렸을 때, 이를 완결된 결과와 구분해 명시적으로 "partial"로 표시하는 방식. 잘린 결과를 완결로 오인하는 실패를 줄입니다(Claude Code v2.1.246). (sources/2026-08/2026-08-26.md)
 - (2026-09-06 추가) foreground subagent의 tool call을 Remote Control 클라이언트로 실시간 스트리밍해, 원격에서 실행 중인 subagent의 행동을 그대로 관찰하는 방식(Claude Code v2.1.251). Trial의 "원격 sandbox 또는 격리된 terminal 기반 에이전트 실행"을 실제로 감시 가능하게 만드는 진전입니다. (sources/2026-08/2026-08-31.md)
 - (2026-09-20 추가) Claude Code v2.1.274/275(09-17)에서 `/code-review`가 다수의 리뷰 서브에이전트를 띄우는 방식 대신 인라인 리뷰 프롬프트를 쓰는 방식으로 바뀌었습니다. Open Questions의 "subagent orchestration은 언제 단일 강한 모델보다 비용 대비 효과가 좋은가?"에 벤더가 실무에서 내놓은 답 중 하나로, 반복적인 리뷰 작업에는 오케스트레이션 오버헤드가 항상 이득은 아니라는 신호입니다. (sources/2026-09/2026-09-18.md)
+- (2026-12-20 추가) "모델이 가설을 자율 생성 → 인간이 선별·검증·자금 지원" 패턴. Anthropic "Claude Conjectures"(2026-12-17, 원문 확인)에서 Claude 에이전트가 공개 유전체·단백질 데이터를 스캔해 생물학 가설 수만 건을 생성하고, 그중 인간이 큐레이션한 수백 건을 공개한 뒤 검증 연구비를 지원합니다. 가설 생성 자체는 완전 자율이고 사람은 선별·검증·자금 단계에만 개입하는 구조로, Open Questions의 "에이전트가 실제 업무에서 성공률보다 중요한 오류 유형은 무엇인가?"와 직접 연결됩니다(검증되지 않은 가설이 대량 공개될 때의 오용·오정보 리스크). (sources/2026-12/2026-12-18.md)
 
 ## Failure Modes
 
@@ -162,6 +165,13 @@ last_reviewed: 2026-12-13
 - [Claude Code v2.1.339](../../sources/2026-12/2026-12-08.md)
 - [Claude Code v2.1.340](../../sources/2026-12/2026-12-09.md)
 - [Claude Code v2.1.341/v2.1.345](../../sources/2026-12/2026-12-11.md)
+- [Claude Code v2.1.346](../../sources/2026-12/2026-12-14.md)
+- [Claude Code v2.1.347](../../sources/2026-12/2026-12-15.md)
+- [Claude Code v2.1.348](../../sources/2026-12/2026-12-16.md)
+- [Claude Code v2.1.349](../../sources/2026-12/2026-12-17.md)
+- [Claude Code v2.1.352](../../sources/2026-12/2026-12-18.md)
+- [Anthropic·Arm Model Hardware Standard 확장](../../sources/2026-12/2026-12-18.md)
+- [Anthropic Claude Conjectures](../../sources/2026-12/2026-12-18.md)
 
 ## Open Questions
 

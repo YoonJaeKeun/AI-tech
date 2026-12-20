@@ -1,7 +1,7 @@
 ---
 title: "Open Source Ecosystem"
 topic: open-source
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-20
 ---
 
 # Open Source Ecosystem
@@ -26,6 +26,9 @@ open-weight 모델, 주요 프레임워크, 도구 생태계와 관련된 누적
 - (2026-11-29 갱신) llama.cpp v1.1.0(2026-11-26, 원문 확인)이 기존 `llama_batch` API를 deprecated 처리하고(`llama_batch_ext` 권장), 채팅 파싱을 텍스트 매칭 대신 특수 토큰 기준으로 전환하며 Web UI를 "Llama Chat"으로 재설계(`npx @ggml-org/llama-chat`로 독립 실행 가능)했습니다. Inkling 2, Domyn Edge 4B, Zaya1 8B, MiniMax-M3.1 등 다수 신규 모델 지원도 함께 추가돼, 로컬 추론 엔진이 모델 지원뿐 아니라 사용자 인터페이스까지 빠르게 흡수·개편하는 사례를 더합니다. (sources/2026-11/2026-11-27.md)
 - (2026-12-06 갱신) Hugging Face Transformers v5.25.0(2026-12-01, 원문 확인)이 신규 모델 다수(Ergo, Kolibri 1.1, MiniCPM5-15B-A2.5B, PI0.5, Param2Moe, LLaVA-OneVision-1.5, Ovis2.5 등)를 추가하고 `kernels` 패키지를 기본 의존성으로 전환했으며, Mamba/linear attention 핵심 연산을 분리된 kernelizable 단계로 바꿔 vLLM 등 외부 런타임이 커널을 교체할 수 있게 했습니다. 바로 다음날 v5.25.1(2026-12-02, 원문 확인)이 chat 템플릿 sanitization·Gemma 4 tensor-parallelism 버그를 고치는 patch를 냈습니다. "프레임워크가 거의 매주 신규 모델을 흡수한다"는 기존 관찰의 연속입니다. (sources/2026-12/2026-12-02.md#transformers-v5250--신규-모델-다수-kernels-기본-의존성-전환-mambalinear-attention-kernelizable-분리, sources/2026-12/2026-12-03.md#transformers-v5251--chat-템플릿-sanitization-gemma-4-tensor-parallelism-버그-커널-업데이트)
 - (2026-12-13 갱신) Hugging Face Transformers가 v5.26.0(2026-12-04, 원문 확인)에서 Qwen4·Qwen4 MoE, Molmo3(Ai2 VLM), WeatherNext 2(Google 기상예측), Liquid Codec(LFM3-Audio용 음성 코덱)을 추가하고 RotaryEmbedding·Indexer 컴포넌트를 리팩터(breaking)했습니다. 사흘 뒤 v5.27.0(2026-12-07, 원문 확인)은 Cohere ASR v2(14개 언어 전사 음성인식)를 추가하고 Flash Attention이 mask overlay를 조용히 무시하지 않고 에러를 내도록 바꿔(breaking) MXFP4 GPT-OSS용 MegaBlocks MoE 커널 CPU/XPU 복원 등 버그를 고쳤습니다. "프레임워크가 거의 매주 신규 모델을 흡수한다"는 기존 관찰의 연속입니다. (sources/2026-12/2026-12-07.md, sources/2026-12/2026-12-08.md)
+- (2026-12-20 갱신) Hugging Face Transformers v5.27.1(2026-12-11, 원문 확인)이 "Inkling 2" 양자화 버그와 6개 아키텍처(gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM, BioGPT)의 attention mask position_ids 누락 버그를 고쳤습니다. 순수 버그 패치로, "프레임워크 간 결합도가 높아 회귀가 빠르게 발생하고 빠르게 고쳐진다"는 기존 관찰의 반복입니다. (sources/2026-12/2026-12-14.md)
+- (2026-12-20 갱신) Ai2(Allen Institute for AI)가 과학논문·특허 검색 특화 임베딩 모델군 SPECTER3(small/base/large, late-interaction 변형)와 신규 벤치마크 SPECTER-Bench(54개 테스트셋)를 공개했습니다(2026-12-08경, GitHub README 원문 확인, 공개일·라이선스는 2차 출처 교차확인이라 confidence medium). Apache 2.0, 학습 데이터·평가 코드도 공개돼 범용 LLM이 아닌 도메인 특화 오픈 임베딩·벤치마크가 계속 나오는 오픈소스 생태계의 다른 축을 보여줍니다. (sources/2026-12/2026-12-15.md)
+- (2026-12-20 갱신) llama.cpp v1.2.0(2026-12-16, 원문 확인)이 MoE 캐시 최적화(prefill scratch space를 decode 캐시로 재사용, pinned host experts), `llama-server` service mode(소켓 제어 엔드포인트), ggml v1.3.0(PTQ1_0 ternary quantization, Metal/Vulkan 네이티브 FP8)을 추가했습니다. vLLM(v0.35.0)·SGLang(v1.0.0)이 정체된 사이 이번 주 서빙 스택 중 가장 활발한 변화를 보여, "오픈소스가 폐쇄형 frontier를 추격한다"는 Adopt/Trial 판단을 서빙 엔진 레벨에서 뒷받침합니다. (sources/2026-12/2026-12-17.md)
 
 ## Watch Items
 
@@ -57,6 +60,9 @@ open-weight 모델, 주요 프레임워크, 도구 생태계와 관련된 누적
 - [llama.cpp v1.1.0](../sources/2026-11/2026-11-27.md#llamacpp-v110--llama_batch-api-deprecated-서버web-ui-대규모-개편)
 - [Hugging Face Transformers v5.26.0](../sources/2026-12/2026-12-07.md)
 - [Hugging Face Transformers v5.27.0](../sources/2026-12/2026-12-08.md)
+- [Hugging Face Transformers v5.27.1](../sources/2026-12/2026-12-14.md)
+- [Ai2 SPECTER3·SPECTER-Bench](../sources/2026-12/2026-12-15.md)
+- [llama.cpp v1.2.0](../sources/2026-12/2026-12-17.md)
 
 ## Open Questions
 

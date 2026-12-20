@@ -1,7 +1,7 @@
 ---
 title: "Clinical / Healthcare AI"
 topic: clinical-healthcare
-last_reviewed: 2026-11-01
+last_reviewed: 2026-12-20
 ---
 
 # Clinical / Healthcare AI
@@ -25,6 +25,7 @@ last_reviewed: 2026-11-01
 - patient-facing history taking, coaching, translation. 단, 안전장치와 escalation 정책이 필요합니다.
 - (2026-11-01 추가) 전임상 R&D 보조: 분자/항체 설계 변이 탐색, 실험 데이터 분석, 규제 제조 문서 검토·초안 작성, 임상시험 계획의 성공 가능성 평가. 환자가 아니라 연구실 단계 대상입니다. (sources/2026-10/2026-10-28.md)
 - (2026-11-01 추가) 기관·재단 단위의 기초 생명과학 연구 가속: 유전체학·생의학 연구기관(Wellcome Sanger Institute, Francis Crick Institute, Gladstone Institutes, gnomAD/Broad Institute, Centre for Population Genomics 등)과의 직접 파트너십. 다만 이 발표에 포함된 20개 파트너 중 상당수(천체물리·기후·수학·화학)는 생명과학 범위 밖이라, 이 항목은 발표의 일부만을 대표합니다. (sources/2026-10/2026-10-29.md)
+- (2026-12-20 추가) 기초 생명과학 연구에서 "모델이 가설 생성 → 인간이 검증·자금 지원"하는 새로운 축: Anthropic "Claude Conjectures"(2026-12-17, 원문 확인)는 Claude 에이전트가 세균부터 동물까지 공개 유전체·단백질 데이터를 스캔해 생성한 생물학 가설(4/8/16-문자 유전암호 가능성, 뇌 발현 신규 유전자, 신규 유전자가위 "FRIDGE" 등) 중 인간이 큐레이션한 수백 건을 공개하고, 승인된 검증 과제당 초기 현금 약 $120,000 + Claude 크레딧 $100,000 상당을 지원합니다(가설당 1건만 지원, 2027-01 첫 주부터 심사 시작). 다만 환자 대상 임상이 아니라 기초 생명과학 연구이므로 이 topic과는 부분적으로만 겹칩니다 — 2026-10-29에 기록한 "AI for Science" 기관 파트너십 항목과 같은 방식으로 한계를 명시하며 기록합니다. 수만 건의 후보 가설 중 공개된 "수백 건"의 선정 기준과 가설 생성 과정의 환각·재현성 검증 방법은 공개되지 않았습니다. (sources/2026-12/2026-12-18.md)
 
 ## Constraints
 
@@ -50,6 +51,7 @@ last_reviewed: 2026-11-01
 - [Anthropic 생명과학 Guest Investigator 공개 모집](../sources/2026-10/2026-10-23.md#anthropic-생명과학-분야-guest-investigator-공개-모집)
 - [Anthropic 신약개발 파트너십 6건 초기 결과](../sources/2026-10/2026-10-28.md#anthropic-신약개발-파트너십-6건의-초기-결과-공개--claude-보조-분자-설계규제문서-검토임상시험-계획-평가-모두-preclinical)
 - [Anthropic AI for Science 재단·연구기관 파트너십 확장](../sources/2026-10/2026-10-29.md#anthropic-ai-for-science-프로그램을-개인-연구자-지원에서-재단연구기관-파트너십으로-확장--sloansimonsnsf-등-20개-기관-공개)
+- [Anthropic Claude Conjectures](../sources/2026-12/2026-12-18.md)
 
 ## Open Questions
 
