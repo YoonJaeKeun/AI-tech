@@ -1,7 +1,7 @@
 ---
 title: "Agents"
 topic: agents
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-21
 ---
 
 # Agents
@@ -69,6 +69,7 @@ last_reviewed: 2026-12-20
 - (2026-12-13 추가) Claude Developer Platform의 Managed Agents가 Amazon Bedrock에서도 베타로 제공되기 시작했습니다(2026-12-01, 원문 확인). 운영·과금은 AWS가 맡고 접근 제어는 AWS IAM을 통해 이뤄지는 구조로, Anthropic 자체 계정이 아니라 AWS 계정 거버넌스 아래로 Managed Agents 범위가 넓어진 사례입니다. 같은 release notes 페이지에서 확인한 Terraform provider(`anthropics/anthropic`, beta)는 workspace·service account·WIF issuer·Managed Agents 리소스(agent/environment/vault/skill)를 IaC로 관리할 수 있게 합니다. Trial의 "원격 sandbox 또는 격리된 terminal 기반 에이전트 실행"이 어떤 거버넌스 아래서 운영되는지를 보여주는 구체적 사례이며, Watchlist의 MCP enterprise auth 강화 관찰과 같은 방향("누가 에이전트를 운영·과금·통제하는가")입니다. (sources/2026-12/2026-12-07.md)
 - (2026-12-20 추가) Claude Code v2.1.346~v2.1.349, v2.1.352(12-11~12-17 배포)가 이어지며 "자율 확장 + 통제 강화 동시 진행" 패턴이 계속됐습니다. 통제 강화 쪽: macOS/Linux/WSL에서 홈 디렉터리·디스크 전체를 대상으로 한 `rm`을 OS 레벨에서 차단(v2.1.347), self-hosted runner가 workspace trust 없이 git을 읽을 때 대부분의 clone 필터를 건너뛰도록 제한(v2.1.348, breaking)과 `EnterWorktree`가 세션이 시작하지 않은 서브모듈·레포를 거부하도록 변경(v2.1.352, breaking), 실험적 XAA sign-in 전체 제거(v2.1.352). 자율 확장 쪽: MCP에 장시간 실행 tool call을 위한 "tasks" 개념과 MCP 서버가 skills를 직접 제공하는 기능(둘 다 베타, v2.1.347), 세션당 동시 실행 가능 서브에이전트 기본 상한 20→64(v2.1.349), MCP 서버발 이벤트 구독의 30분 제한 해제와 `/code-review --stack`(스택된 브랜치 전체 리뷰, v2.1.352). Trial의 "subagent orchestration"·"원격/격리 실행" 축과 Hold의 "감사 로그와 rollback 전략이 없는 완전 자율 업무 실행" 경계 양쪽에 계속 구체 사례를 더하는 흐름입니다. (sources/2026-12/2026-12-14.md, sources/2026-12/2026-12-15.md, sources/2026-12/2026-12-16.md, sources/2026-12/2026-12-17.md, sources/2026-12/2026-12-18.md)
 - (2026-12-20 추가) Anthropic·Arm이 Model Hardware Standard(MHS, 에이전트가 물리 장비를 안전하게 조작하는 공유 규격)를 지난 1년간 공동개발해왔다고 공식화했습니다(2026-12-16, 원문 확인). Arm이 네트워킹 기능으로 단일 장치 제어를 대규모 디바이스 플릿으로 확장하고, 메모리·전력이 제한된 칩에서도 별도 릴레이 컴퓨터 없이 동작하도록 지원합니다. Infineon(칩 호환), NXP, Universal Robots(코봇 암 실사용), AWS(Strands Agents 툴킷 지원), Oracle(데이터센터·자동화 랩 로봇) 등으로 파트너 생태계가 넓어져, Trial의 "원격 sandbox 또는 격리된 terminal 기반 에이전트 실행"이 물리 하드웨어 제어로 확장되는 흐름을 보여줍니다. 향후 오픈소스화 예정이라고 재확인됐습니다. (sources/2026-12/2026-12-18.md)
+- (2026-12-21 추가) Claude Code v2.1.353(12-18 배포, 원문 확인)에서 MCP 서버가 제공하는 Skills가 베타에서 정식 GA로 전환됐습니다. 통제 강화 쪽도 함께 따라왔습니다: auto mode가 settings의 차단 규칙(block rules)을 인식하도록 바뀌었고, `mcp_tool` 타입 hook은 서버 연결이 끊기면 `"onFailure": "continue"` 설정 시에만 예외로 두고 기본적으로 해당 작업을 차단합니다. "자율 확장 + 통제 강화 동시 진행" 패턴이 이번에도 반복됩니다 — MCP skills GA 전환은 Trial의 "subagent orchestration"·"원격/격리 실행" 축을 넓히고, auto mode 차단 규칙 인식과 `mcp_tool` hook 기본 차단은 Hold의 "감사 로그와 rollback 전략이 없는 완전 자율 업무 실행" 경계를 보강합니다. (sources/2026-12/2026-12-21.md#claude-code-v21353--mcp-서버-제공-skills-정식-ga-auto-mode의-설정-차단-규칙-인식-mcp_tool-hook-연결-끊김-시-기본-차단)
 
 ## Patterns
 
@@ -172,6 +173,7 @@ last_reviewed: 2026-12-20
 - [Claude Code v2.1.352](../../sources/2026-12/2026-12-18.md)
 - [Anthropic·Arm Model Hardware Standard 확장](../../sources/2026-12/2026-12-18.md)
 - [Anthropic Claude Conjectures](../../sources/2026-12/2026-12-18.md)
+- [Claude Code v2.1.353](../../sources/2026-12/2026-12-21.md#claude-code-v21353--mcp-서버-제공-skills-정식-ga-auto-mode의-설정-차단-규칙-인식-mcp_tool-hook-연결-끊김-시-기본-차단)
 
 ## Open Questions
 
