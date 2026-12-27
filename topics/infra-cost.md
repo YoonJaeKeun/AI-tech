@@ -1,7 +1,7 @@
 ---
 title: "Infra / Cost"
 topic: infra-cost
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-27
 ---
 
 # Infra / Cost
@@ -24,6 +24,7 @@ last_reviewed: 2026-12-20
 - (2026-12-13 갱신) 서빙 엔진 축에 세 번째 사례가 들어왔습니다. SGLang이 v1.0.0(2026-12-04, 원문 확인)으로 0.5 시리즈를 정리하고 1.x 라인을 시작했습니다 — deprecated 설정은 조용히 보정되지 않고 startup 실패/4xx 에러로 처리되고, `sgl-router` 0.1.0이 `sgl-model-gateway`를 대체했으며, GB300에서 DeepSeek-V4.1-Flash PD serving 처리량이 최대 59% 향상됐다고(벤더 자체 보고) 밝혔습니다. "1.0은 1.x 라인을 시작하지만 호환성 정책 문서는 아직 없다"는 점은 vLLM·llama.cpp에 이어 세 번째 서빙 엔진에서도 "업그레이드 추적 비용이 과소평가되기 쉽다"는 기존 판단을 다시 뒷받침합니다. vLLM도 v0.35.0(2026-12-08, 원문 확인)에서 GB300/MI300X/Blackwell 처리량 최적화(GLM-5.3-Flash GB300 +27%, DeepSeek-V4.1-Flash MI300X 디코드 약 2.16배 등, 모두 벤더 자체 보고)와 Kimi K3.1 Pro 등 day-0 모델 지원을 추가하면서, Mamba1 모델·`lm-format-enforcer` 백엔드·일부 레거시 모델/플래그를 제거하는 breaking change도 함께 냈습니다. (sources/2026-12/2026-12-07.md, sources/2026-12/2026-12-09.md)
 - (2026-12-13 갱신) Anthropic API에서 Claude Sonnet 4.5·Opus 4.8 Fast mode가 완전히 retire됐습니다(2026-11-30, 원문 확인 — 확장 창 자료). `claude-sonnet-4-5`/`claude-sonnet-4-5-20250929` 요청은 에러를 반환하고, Opus 4.8에 `speed: "fast"`를 요청해도 에러가 납니다. Fast mode를 쓰던 Managed Agents는 새 버전 생성이 필요합니다. Watch Items의 "frontier 모델 가격 인하와 tier 재편"이 이번에는 구형 tier의 완전 폐쇄(breaking change)로 구체화된 사례이며, 하위 호환을 위한 LangChain 쪽 교체 처리(`topics/llm-pipeline/llm-pipeline.md` 참고)로 통합 레이어까지 전파됐습니다. (sources/2026-12/2026-12-07.md)
 - (2026-12-20 갱신) llama.cpp v1.2.0(2026-12-16, 원문 확인)이 MoE 캐시 최적화(decode 시 prefill scratch space 재사용, pinned host experts)와 `llama-server` service mode를 추가해, vLLM·SGLang이 이번 주 정체된 사이 서빙 소프트웨어 자체가 비용 효율에 직접 영향을 준다는 기존 판단을 뒷받침하는 가장 눈에 띄는 사례가 됐습니다. (sources/2026-12/2026-12-17.md)
+- (2026-12-27 갱신) SGLang v1.0.1(2026-12-22, 원문 확인)이 `--quantization nvfp4_online` 옵션으로 BF16/FP8 체크포인트를 변환 없이 NVFP4로 바로 서빙할 수 있게 했습니다(Qwen3.6-27B 기준 B300 1장에서 디코딩 속도 약 1.8배, 메모리 사용량 51GB→19GB 감소, SGLang 자체 발표치). DeepSeek-V4.1-Flash prefill이 AMD MI355X에서 128K 토큰 프롬프트 기준 약 2배 빨라졌고, CUDA 13.4 + PyTorch 2.15로 전환하며 NVIDIA용 이미지 하나로 Blackwell·Rubin을 모두 지원합니다. 변환 없이 메모리를 1/3 이하로 줄이는 온라인 양자화는 "모델 지능보다 harness/workflow(서빙 스택)가 성능·비용 차이를 만든다"는 Snapshot 판단에 구체적 데이터포인트를 더합니다. (sources/2026-12/2026-12-23.md)
 
 ## Notable Systems
 
@@ -39,6 +40,7 @@ last_reviewed: 2026-12-20
 - SGLang v1.0.0 (2026-12-04 태그): 0.5 시리즈 정리, 1.x 라인 시작, deprecated 설정 제거(startup 실패/4xx로 처리), `sgl-router` 0.1.0, 실험적 Rust frontend server, GB300 DeepSeek-V4.1-Flash PD serving 처리량 최대 59% 향상(벤더 자체 보고), Kimi-K3.1-Pro 등 신규 모델 12종 지원. 원문(GitHub 릴리스 페이지)을 직접 확인했습니다. (sources/2026-12/2026-12-07.md)
 - vLLM v0.35.0 (2026-12-08 태그): GB300/MI300X/Blackwell 처리량 최적화(모두 벤더 자체 보고 수치), Kimi K3.1 Pro 등 day-0 모델 지원, Mamba1·`lm-format-enforcer`·일부 레거시 모델/플래그 제거(breaking), Docker 기본 Python 3.14·CUDA 13.2.1 상향. 원문(GitHub 릴리스 페이지)을 직접 확인했습니다. (sources/2026-12/2026-12-09.md)
 - llama.cpp v1.2.0 (2026-12-16 태그): MoE 캐시가 작은 배치에서 그래프 내 조회/채움을 수행하고 decode 시 prefill scratch space를 캐시로 재사용, pinned host experts(`-lm auto`) 지원. `llama-server`에 service mode(소켓 제어 엔드포인트, `/service/*` 라우트) 추가, ggml v1.3.0(PTQ1_0 ternary quantization, Metal/Vulkan 네이티브 FP8, Vulkan 온디맨드 셰이더 컴파일, RPC 프로토콜 v12). 원문(GitHub 릴리스 페이지)을 직접 확인했습니다. (sources/2026-12/2026-12-17.md)
+- SGLang v1.0.1 (2026-12-22 태그): `--quantization nvfp4_online` 온라인 양자화, DeepSeek-V4.1-Flash AMD MI355X prefill 약 2배 가속, GLM-5.3 8×B200 처리량 11~19% 향상(모두 벤더 자체 보고), CUDA 13.4 + PyTorch 2.15 전환과 Blackwell·Rubin 통합 NVIDIA 이미지, `sglang serve <model>`(alpha) 하드웨어 자동 감지. 2,256개 PR·485명 기여자 참여. 원문(GitHub 릴리스 페이지)을 직접 확인했습니다. (sources/2026-12/2026-12-23.md)
 
 ## Watch Items
 
@@ -72,6 +74,7 @@ last_reviewed: 2026-12-20
 - [Anthropic API 업데이트 모음 (Sonnet 4.5/Opus 4.8 fast mode retire)](../sources/2026-12/2026-12-07.md)
 - [vLLM v0.35.0 릴리스](../sources/2026-12/2026-12-09.md)
 - [llama.cpp v1.2.0 릴리스](../sources/2026-12/2026-12-17.md)
+- [SGLang v1.0.1 릴리스](../sources/2026-12/2026-12-23.md)
 
 ## Open Questions
 

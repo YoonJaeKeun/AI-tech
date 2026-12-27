@@ -1,7 +1,7 @@
 ---
 title: "Agents"
 topic: agents
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-27
 ---
 
 # Agents
@@ -70,6 +70,10 @@ last_reviewed: 2026-12-21
 - (2026-12-20 추가) Claude Code v2.1.346~v2.1.349, v2.1.352(12-11~12-17 배포)가 이어지며 "자율 확장 + 통제 강화 동시 진행" 패턴이 계속됐습니다. 통제 강화 쪽: macOS/Linux/WSL에서 홈 디렉터리·디스크 전체를 대상으로 한 `rm`을 OS 레벨에서 차단(v2.1.347), self-hosted runner가 workspace trust 없이 git을 읽을 때 대부분의 clone 필터를 건너뛰도록 제한(v2.1.348, breaking)과 `EnterWorktree`가 세션이 시작하지 않은 서브모듈·레포를 거부하도록 변경(v2.1.352, breaking), 실험적 XAA sign-in 전체 제거(v2.1.352). 자율 확장 쪽: MCP에 장시간 실행 tool call을 위한 "tasks" 개념과 MCP 서버가 skills를 직접 제공하는 기능(둘 다 베타, v2.1.347), 세션당 동시 실행 가능 서브에이전트 기본 상한 20→64(v2.1.349), MCP 서버발 이벤트 구독의 30분 제한 해제와 `/code-review --stack`(스택된 브랜치 전체 리뷰, v2.1.352). Trial의 "subagent orchestration"·"원격/격리 실행" 축과 Hold의 "감사 로그와 rollback 전략이 없는 완전 자율 업무 실행" 경계 양쪽에 계속 구체 사례를 더하는 흐름입니다. (sources/2026-12/2026-12-14.md, sources/2026-12/2026-12-15.md, sources/2026-12/2026-12-16.md, sources/2026-12/2026-12-17.md, sources/2026-12/2026-12-18.md)
 - (2026-12-20 추가) Anthropic·Arm이 Model Hardware Standard(MHS, 에이전트가 물리 장비를 안전하게 조작하는 공유 규격)를 지난 1년간 공동개발해왔다고 공식화했습니다(2026-12-16, 원문 확인). Arm이 네트워킹 기능으로 단일 장치 제어를 대규모 디바이스 플릿으로 확장하고, 메모리·전력이 제한된 칩에서도 별도 릴레이 컴퓨터 없이 동작하도록 지원합니다. Infineon(칩 호환), NXP, Universal Robots(코봇 암 실사용), AWS(Strands Agents 툴킷 지원), Oracle(데이터센터·자동화 랩 로봇) 등으로 파트너 생태계가 넓어져, Trial의 "원격 sandbox 또는 격리된 terminal 기반 에이전트 실행"이 물리 하드웨어 제어로 확장되는 흐름을 보여줍니다. 향후 오픈소스화 예정이라고 재확인됐습니다. (sources/2026-12/2026-12-18.md)
 - (2026-12-21 추가) Claude Code v2.1.353(12-18 배포, 원문 확인)에서 MCP 서버가 제공하는 Skills가 베타에서 정식 GA로 전환됐습니다. 통제 강화 쪽도 함께 따라왔습니다: auto mode가 settings의 차단 규칙(block rules)을 인식하도록 바뀌었고, `mcp_tool` 타입 hook은 서버 연결이 끊기면 `"onFailure": "continue"` 설정 시에만 예외로 두고 기본적으로 해당 작업을 차단합니다. "자율 확장 + 통제 강화 동시 진행" 패턴이 이번에도 반복됩니다 — MCP skills GA 전환은 Trial의 "subagent orchestration"·"원격/격리 실행" 축을 넓히고, auto mode 차단 규칙 인식과 `mcp_tool` hook 기본 차단은 Hold의 "감사 로그와 rollback 전략이 없는 완전 자율 업무 실행" 경계를 보강합니다. (sources/2026-12/2026-12-21.md#claude-code-v21353--mcp-서버-제공-skills-정식-ga-auto-mode의-설정-차단-규칙-인식-mcp_tool-hook-연결-끊김-시-기본-차단)
+- (2026-12-27 추가) Claude Code v2.1.354(2026-12-21 배포, GitHub releases·raw CHANGELOG.md 교차 확인)에서 같은 날 공개된 Claude Opus 5.6/Sonnet 5.6이 대부분 플랜·프로바이더에서 즉시 기본 모델로 편입됐습니다(저장된 5.5 선택은 자동 이관되나 effort 등 세부 설정은 미이관). Enterprise는 관리자가 켜야 사용 가능하고 Bedrock Mantle 엔드포인트는 아직 미지원이며, Sonnet 5.6은 thinking을 끄거나 `between_tools`로 설정하는 `CLAUDE_CODE_EXTRA_BODY` 옵션을 거부하는 breaking change가 있습니다. "발표 당일 기본 모델 편입" 패턴이 다시 반복되며 Snapshot의 "모델 자체 지능보다 harness/workflow가 성능 차이를 만든다" 판단과 일치합니다. (sources/2026-12/2026-12-22.md)
+- (2026-12-27 추가) MCP 공식 Swift SDK가 Tier 1(비실험 기능 전체 지원 + conformance 100%)과 1.0을 동시 달성했습니다(2026-12-17, 원문 확인). 2026-07-28 스펙 전체(stateless HTTP 등)와 Tasks/Skills/Server Cards/MCP Apps 확장(베타, View-Host bridge 미구현)을 지원하고 OAuth 2.1 + Enterprise-Managed Authorization도 지원합니다. Apple 엔지니어가 메인테이너로 합류했습니다. Watchlist의 "MCP 사양과 거버넌스" 항목에 SDK 생태계 성숙도가 한 단계 올라간 구체 사례를 더합니다. (sources/2026-12/2026-12-22.md)
+- (2026-12-27 추가) Anthropic "Piloting a speed limit on AI self-improvement"(2026-12-21, 원문 확인)가 frontier 모델 출시 후 14일간 역량(capability) 연구 사용을 금지하는 조치의 첫 시행 결과를 공개했습니다. 신모델 "Model 8"의 역량 연구 사용 비중이 이전 모델 대비 약 98% 감소(0.3% vs 12%)했다고 보고했고, 시행은 직원 자기확약과 AI 에이전트·자동 모니터링을 병행합니다. Watchlist의 "장기 자율 에이전트: 성능은 빠르게 늘지만 실패 비용과 감시 방식이 아직 미성숙" 판단에 "감시 방식이 실제로 작동한 구체 사례"를 더합니다(1개 벤더 자체 보고라 Assess에서 Trial로 옮기기엔 아직 이릅니다). 자세한 내용은 `topics/safety-governance.md`에 있습니다. (sources/2026-12/2026-12-24.md)
+- (2026-12-27 추가) Claude Code v2.1.358(2026-12-24, 원문 확인)이 Windows Git Bash에서 삭제 대상이 `cd`로 가려진 `rm -rf` 패턴(예: `cd out && rm -rf *`)까지 auto mode가 실제 대상을 판별해 처리하도록 바꿨습니다(기존엔 무조건 확인 요청/거부). 2026-12-14(v2.1.347, 홈 폴더 삭제 차단)부터 이어진 파괴적 명령 탐지 휴리스틱 보강의 연속으로, Adopt의 "제한된 범위의 코딩 에이전트"(사람 승인 절차) 판단을 뒷받침합니다. (sources/2026-12/2026-12-25.md)
 
 ## Patterns
 
@@ -174,6 +178,10 @@ last_reviewed: 2026-12-21
 - [Anthropic·Arm Model Hardware Standard 확장](../../sources/2026-12/2026-12-18.md)
 - [Anthropic Claude Conjectures](../../sources/2026-12/2026-12-18.md)
 - [Claude Code v2.1.353](../../sources/2026-12/2026-12-21.md#claude-code-v21353--mcp-서버-제공-skills-정식-ga-auto-mode의-설정-차단-규칙-인식-mcp_tool-hook-연결-끊김-시-기본-차단)
+- [Claude Code v2.1.354 (Opus/Sonnet 5.6 통합)](../../sources/2026-12/2026-12-22.md)
+- [MCP 공식 Swift SDK Tier 1 + 1.0](../../sources/2026-12/2026-12-22.md)
+- [Anthropic, "Piloting a speed limit on AI self-improvement"](../../sources/2026-12/2026-12-24.md)
+- [Claude Code v2.1.358](../../sources/2026-12/2026-12-25.md)
 
 ## Open Questions
 
